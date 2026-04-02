@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Buyer Intake Form — Keller Williams Reno</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --kw-navy: #1B3A6B;
+    --kw-red: #C8102E;
+    --kw-blue: #378ADD;
+    --kw-light: #E8F2FB;
+    --text-primary: #111827;
+    --text-secondary: #4B5563;
+    --text-muted: #9CA3AF;
+    --border: #E5E7EB;
+    --border-focus: #378ADD;
+    --bg: #F9FAFB;
+    --white: #FFFFFF;
+    --success: #059669;
+    --success-light: #ECFDF5;
+    --radius: 10px;
+    --radius-lg: 14px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    line-height: 1.6;
+  }
+  .page-wrapper { max-width: 700px; margin: 0 auto; }
+
+  /* Hero */
+  .hero {
+    background: var(--kw-navy);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(200,16,46,0.15);
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -40px; left: -40px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(55,138,221,0.12);
+  }
+  .hero-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 1.5rem; position: relative; z-index: 1; }
+  .kw-logo {
+    width: 48px; height: 48px; background: var(--kw-red); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif; font-size: 26px; color: #fff;
+    flex-shrink: 0; box-shadow: 0 2px 8px rgba(200,16,46,0.35);
+  }
+  .hero-brand-text .agent-name { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: 0.01em; }
+  .hero-brand-text .agent-sub { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif; font-size: clamp(24px, 5vw, 32px);
+    font-weight: 400; color: #fff; line-height: 1.25; position: relative; z-index: 1; margin-bottom: 10px;
+  }
+  .hero h1 em { color: #7EC8F7; font-style: italic; }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,0.6); position: relative; z-index: 1; max-width: 480px; line-height: 1.6; }
+
+  /* Progress */
+  .progress-wrap {
+    background: var(--white); border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+    padding: 1.25rem 2rem; display: flex; align-items: center; gap: 1.25rem;
+  }
+  .steps-track { display: flex; gap: 6px; flex: 1; }
+  .step-seg { flex: 1; height: 4px; border-radius: 2px; background: #E5E7EB; transition: background 0.4s ease; }
+  .step-seg.done { background: var(--kw-navy); }
+  .step-seg.active { background: var(--kw-blue); }
+  .step-count { font-size: 12px; font-weight: 600; color: var(--text-muted); white-space: nowrap; letter-spacing: 0.02em; }
+  .step-name { font-size: 13px; font-weight: 500; color: var(--text-secondary); min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Form body */
+  .form-body { background: var(--white); border: 1px solid var(--border); border-top: none; padding: 2rem; }
+  .form-section { margin-bottom: 2rem; }
+  .form-section:last-child { margin-bottom: 0; }
+  .section-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .section-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--kw-light);
+    color: var(--kw-navy); font-size: 12px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .section-heading h2 { font-size: 14px; font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; text-transform: uppercase; }
+
+  /* Fields */
+  .field { margin-bottom: 1.1rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 1.1rem; }
+  .field-row:last-child { margin-bottom: 0; }
+  .field-row .field { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  label .req { color: var(--kw-red); margin-left: 2px; }
+  .hint { font-size: 11px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; height: 40px; padding: 0 12px;
+    border: 1.5px solid var(--border); border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text-primary);
+    background: var(--white); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none; appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239CA3AF' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+  }
+  textarea { height: 90px; padding: 10px 12px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(55,138,221,0.12); }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); }
+
+  /* Radio & checkbox */
+  .radio-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .radio-opt, .cb-opt {
+    display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
+    padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--radius);
+    transition: all 0.15s; background: var(--white);
+  }
+  .radio-opt:hover, .cb-opt:hover { border-color: var(--kw-blue); background: #F8FBFF; }
+  .radio-opt input[type=radio], .cb-opt input[type=checkbox] { width: 16px; height: 16px; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--kw-navy); cursor: pointer; }
+  .radio-opt span, .cb-opt span { font-size: 13px; color: var(--text-primary); line-height: 1.45; }
+  .radio-opt span em, .cb-opt span em { font-style: normal; font-size: 11px; color: var(--text-muted); display: block; margin-top: 1px; }
+
+  /* Chips */
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .chip {
+    padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--border);
+    background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px;
+    color: var(--text-secondary); cursor: pointer; transition: all 0.15s; user-select: none; line-height: 1;
+  }
+  .chip:hover { border-color: var(--kw-blue); color: var(--kw-navy); background: var(--kw-light); }
+  .chip.selected { border-color: var(--kw-navy); background: var(--kw-navy); color: #fff; }
+
+  /* Range */
+  .range-wrap { margin-top: 8px; display: flex; align-items: center; gap: 14px; }
+  .range-wrap input[type=range] { flex: 1; height: 4px; background: #E5E7EB; border-radius: 2px; border: none; outline: none; padding: 0; accent-color: var(--kw-navy); cursor: pointer; }
+  .range-val { font-size: 14px; font-weight: 600; color: var(--kw-navy); min-width: 110px; text-align: right; }
+  .range-labels { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--text-muted); }
+
+  /* Budget */
+  .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+  .budget-grid label { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+
+  /* Nav */
+  .form-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .btn { height: 44px; padding: 0 24px; border-radius: var(--radius); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; letter-spacing: 0.01em; border: none; display: inline-flex; align-items: center; gap: 6px; }
+  .btn-primary { background: var(--kw-navy); color: #fff; box-shadow: 0 2px 8px rgba(27,58,107,0.25); }
+  .btn-primary:hover { background: #163060; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border); }
+  .btn-ghost:hover { background: var(--bg); color: var(--text-primary); }
+  .btn-submit { background: var(--kw-navy); color: #fff; height: 48px; padding: 0 32px; font-size: 15px; }
+  .btn-submit:hover { background: #163060; transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* Footer */
+  .form-footer-area {
+    background: var(--bg); border: 1px solid var(--border); border-top: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg); padding: 1.5rem 2rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  }
+  .privacy-note { font-size: 11px; color: var(--text-muted); line-height: 1.55; max-width: 400px; }
+
+  /* Callout */
+  .callout { background: var(--kw-light); border-left: 3px solid var(--kw-blue); border-radius: 0 var(--radius) var(--radius) 0; padding: 10px 14px; font-size: 12px; color: #1e4d8c; margin-top: 6px; line-height: 1.5; }
+
+  /* Submitting spinner */
+  .spinner { display: none; text-align: center; padding: 2.5rem 2rem; }
+  .spin-ring { width: 48px; height: 48px; border: 3px solid #E5E7EB; border-top-color: var(--kw-navy); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1rem; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner p { font-size: 14px; color: var(--text-secondary); }
+
+  /* Success */
+  .success-screen { display: none; text-align: center; padding: 3rem 2rem; }
+  .success-ring { width: 72px; height: 72px; border-radius: 50%; background: var(--success-light); border: 2px solid #A7F3D0; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+  .success-ring svg { width: 32px; height: 32px; }
+  .success-screen h2 { font-family: 'DM Serif Display', serif; font-size: 26px; font-weight: 400; color: var(--text-primary); margin-bottom: 10px; }
+  .success-screen p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; max-width: 440px; margin: 0 auto 1.5rem; }
+  .success-card { background: var(--kw-light); border: 1.5px solid #BFDBF7; border-radius: var(--radius); padding: 1.25rem; display: inline-block; text-align: left; min-width: 280px; }
+  .success-card .agent-line { font-size: 14px; font-weight: 600; color: var(--kw-navy); margin-bottom: 4px; }
+  .success-card .contact-line { font-size: 13px; color: var(--text-secondary); }
+
+  /* Error */
+  .error-banner { background: #FCEBEB; border: 1.5px solid #F09595; border-radius: var(--radius); padding: 12px 16px; font-size: 13px; color: #A32D2D; margin-bottom: 1rem; display: none; }
+
+  /* Step animation */
+  .step-panel { animation: fadeSlide 0.3s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 560px) {
+    body { padding: 0; }
+    .hero { border-radius: 0; }
+    .form-footer-area { border-radius: 0; flex-direction: column; text-align: center; }
+    .form-footer-area .btn-submit { width: 100%; justify-content: center; }
+    .field-row { grid-template-columns: 1fr; }
+    .budget-grid { grid-template-columns: 1fr; }
+    .form-body, .hero, .progress-wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-brand">
+      <div class="kw-logo">K</div>
+      <div class="hero-brand-text">
+        <div class="agent-name">[Your Name] · REALTOR®</div>
+        <div class="agent-sub">Keller Williams Reno · NV License #[Your License]</div>
+      </div>
+    </div>
+    <h1>Find your <em>perfect</em> home<br>in Reno, Nevada.</h1>
+    <div class="hero-sub">Tell me what you're looking for and I'll get to work finding homes that truly match. Takes about 5 minutes — no obligation.</div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="step-name" id="step-name-label">Contact information</div>
+    <div class="steps-track">
+      <div class="step-seg active" id="seg1"></div>
+      <div class="step-seg" id="seg2"></div>
+      <div class="step-seg" id="seg3"></div>
+      <div class="step-seg" id="seg4"></div>
+      <div class="step-seg" id="seg5"></div>
+    </div>
+    <div class="step-count" id="step-count-label">1 / 5</div>
+  </div>
+
+  <!-- Form body -->
+  <div class="form-body">
+    <div class="error-banner" id="error-banner">Something went wrong submitting your form. Please try again or email me directly at [Your Email].</div>
+
+    <!-- STEP 1 -->
+    <div id="step1" class="step-panel">
+      <div class="form-section">
+        <div class="section-heading"><div class="section-num">1</div><h2>Contact information</h2></div>
+        <div class="field-row">
+          <div class="field"><label>First name <span class="req">*</span></label><input type="text" id="fname" placeholder="First name" autocomplete="given-name"></div>
+          <div class="field"><label>Last name <span class="req">*</span></label><input type="text" id="lname" placeholder="Last name" autocomplete="family-name"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Email address <span class="req">*</span></label><input type="email" id="email" placeholder="you@email.com" autocomplete="email"></div>
+          <div class="field"><label>Phone number <span class="req">*</span></label><input type="tel" id="phone" placeholder="(775) 555-0000" autocomplete="tel"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Preferred contact method</label>
+            <select id="contact-method"><option value="">Select</option><option>Call</option><option>Text</option><option>Email</option><option>Any — whatever is fastest</option></select></div>
+          <div class="field"><label>Best time to reach you</label>
+            <select id="contact-time"><option value="">Select</option><option>Morning (8am–12pm)</option><option>Afternoon (12pm–5pm)</option><option>Evening (5pm–8pm)</option><option>Anytime works</option></select></div>
+        </div>
+        <div class="field">
+          <label>Are you currently working with another agent?</label>
+          <div class="radio-stack">
+            <label class="radio-opt"><input type="radio" name="other-agent" value="No — not working with another agent"><span>No — I'm not working with anyone else</span></label>
+            <label class="radio-opt"><input type="radio" name="other-agent" value="Yes — have signed buyer agreement"><span>Yes — I have a signed buyer's agreement with another agent</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-nav"><div></div><button class="btn btn-primary" onclick="goTo(2)">Next &rarr;</button></div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" class="step-panel" style="display:none">
+      <div class="form-section">
+        <div class="section-heading"><div class="section-num">2</div><h2>Budget &amp; financing</h2></div>
+        <div class="field">
+          <label>Target purchase price range <span class="req">*</span></label>
+          <div class="budget-grid">
+            <div><label>Minimum</label><select id="budget-min"><option value="">Select</option><option>$200,000</option><option>$250,000</option><option>$300,000</option><option>$350,000</option><option>$400,000</option><option>$450,000</option><option>$500,000</option><option>$550,000</option><option>$600,000</option><option>$700,000</option><option>$750,000+</option></select></div>
+            <div><label>Maximum</label><select id="budget-max"><option value="">Select</option><option>$300,000</option><option>$350,000</option><option>$400,000</option><option>$450,000</option><option>$500,000</option><option>$550,000</option><option>$600,000</option><option>$650,000</option><option>$700,000</option><option>$800,000</option><option>$850,000+</option></select></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Financing type <span class="req">*</span></label>
+          <div class="radio-stack">
+            <label class="radio-opt"><input type="radio" name="finance" value="Conventional loan"><span>Conventional loan</span></label>
+            <label class="radio-opt"><input type="radio" name="finance" value="FHA loan"><span>FHA loan <em>Lower down payment — great for first-time buyers</em></span></label>
+            <label class="radio-opt"><input type="radio" name="finance" value="VA loan"><span>VA loan <em>For active duty, veterans &amp; eligible spouses</em></span></label>
+            <label class="radio-opt"><input type="radio" name="finance" value="Cash purchase"><span>Cash purchase</span></label>
+            <label class="radio-opt"><input type="radio" name="finance" value="Not sure yet"><span>Not sure yet — I need guidance</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label>Mortgage pre-approval status <span class="req">*</span></label>
+          <div class="radio-stack">
+            <label class="radio-opt"><input type="radio" name="preapproval" value="Yes — have pre-approval letter"><span>Yes — I have a pre-approval letter ready</span></label>
+            <label class="radio-opt"><input type="radio" name="preapproval" value="In progress"><span>In progress — applied but not received yet</span></label>
+            <label class="radio-opt"><input type="radio" name="preapproval" value="No — not started yet"><span>No — I haven't started the process yet</span></label>
+          </div>
+          <div class="callout">No pre-approval yet? No problem — I can connect you with trusted local lenders in Reno who can get you moving quickly.</div>
+        </div>
+        <div class="field">
+          <label>Do you have a home to sell first?</label>
+          <div class="radio-stack">
+            <label class="radio-opt"><input type="radio" name="sell-first" value="No — first-time buyer or renter"><span>No — first-time buyer or currently renting</span></label>
+            <label class="radio-opt"><input type="radio" name="sell-first" value="Yes — need to sell first"><span>Yes — I need to sell my current home first</span></label>
+            <label class="radio-opt"><input type="radio" name="sell-first" value="Yes — already sold/under contract"><span>Yes — and it's already sold or under contract</span></label>
+          </div>
+        </div>
+      </div>
+      <div class="form-nav"><button class="btn btn-ghost" onclick="goTo(1)">&larr; Back</button><button class="btn btn-primary" onclick="goTo(3)">Next &rarr;</button></div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" class="step-panel" style="display:none">
+      <div class="form-section">
+        <div class="section-heading"><div class="section-num">3</div><h2>Home preferences</h2></div>
+        <div class="field-row">
+          <div class="field"><label>Bedrooms <span class="req">*</span></label><select id="beds"><option value="">Select</option><option>1 bedroom</option><option>2 bedrooms</option><option>3 bedrooms</option><option>4 bedrooms</option><option>5 bedrooms</option><option>6+ bedrooms</option></select></div>
+          <div class="field"><label>Bathrooms <span class="req">*</span></label><select id="baths"><option value="">Select</option><option>1 bathroom</option><option>1.5 bathrooms</option><option>2 bathrooms</option><option>2.5 bathrooms</option><option>3 bathrooms</option><option>3.5+ bathrooms</option></select></div>
+        </div>
+        <div class="field">
+          <label>Minimum square footage</label>
+          <div class="range-wrap">
+            <input type="range" id="sqft" min="500" max="5000" step="100" value="1800" oninput="document.getElementById('sqft-val').textContent=parseInt(this.value).toLocaleString()+' sqft'">
+            <span class="range-val" id="sqft-val">1,800 sqft</span>
+          </div>
+          <div class="range-labels"><span>500 sqft</span><span>5,000+ sqft</span></div>
+        </div>
+        <div class="field">
+          <label>Property type <span class="req">*</span></label>
+          <div class="chip-group" id="chips-proptype">
+            <div class="chip" onclick="toggleChip(this)">Single family home</div>
+            <div class="chip" onclick="toggleChip(this)">Townhouse</div>
+            <div class="chip" onclick="toggleChip(this)">Condo</div>
+            <div class="chip" onclick="toggleChip(this)">New construction</div>
+            <div class="chip" onclick="toggleChip(this)">Multi-family</div>
+            <div class="chip" onclick="toggleChip(this)">Flexible — open to all</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Garage &amp; parking</label>
+          <div class="chip-group" id="chips-garage">
+            <div class="chip" onclick="toggleChip(this)">1-car garage</div>
+            <div class="chip" onclick="toggleChip(this)">2-car garage</div>
+            <div class="chip" onclick="toggleChip(this)">3-car garage</div>
+            <div class="chip" onclick="toggleChip(this)">RV / boat parking</div>
+            <div class="chip" onclick="toggleChip(this)">No preference</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Must-have features</label>
+          <div class="chip-group" id="chips-features">
+            <div class="chip" onclick="toggleChip(this)">Single story</div>
+            <div class="chip" onclick="toggleChip(this)">Two story</div>
+            <div class="chip" onclick="toggleChip(this)">Pool</div>
+            <div class="chip" onclick="toggleChip(this)">Large backyard</div>
+            <div class="chip" onclick="toggleChip(this)">Home office / flex room</div>
+            <div class="chip" onclick="toggleChip(this)">Open floor plan</div>
+            <div class="chip" onclick="toggleChip(this)">Updated kitchen</div>
+            <div class="chip" onclick="toggleChip(this)">Primary suite</div>
+            <div class="chip" onclick="toggleChip(this)">Laundry room</div>
+            <div class="chip" onclick="toggleChip(this)">Solar panels</div>
+            <div class="chip" onclick="toggleChip(this)">Mountain / city views</div>
+            <div class="chip" onclick="toggleChip(this)">HOA community</div>
+            <div class="chip" onclick="toggleChip(this)">No HOA</div>
+            <div class="chip" onclick="toggleChip(this)">Move-in ready only</div>
+            <div class="chip" onclick="toggleChip(this)">Fixer-upper OK</div>
+            <div class="chip" onclick="toggleChip(this)">Accessible / single level</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Pets</label>
+          <div class="chip-group" id="chips-pets">
+            <div class="chip" onclick="toggleChip(this)">No pets</div>
+            <div class="chip" onclick="toggleChip(this)">Dog(s) — need yard or space</div>
+            <div class="chip" onclick="toggleChip(this)">Cat(s)</div>
+            <div class="chip" onclick="toggleChip(this)">Other animals</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-nav"><button class="btn btn-ghost" onclick="goTo(2)">&larr; Back</button><button class="btn btn-primary" onclick="goTo(4)">Next &rarr;</button></div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div id="step4" class="step-panel" style="display:none">
+      <div class="form-section">
+        <div class="section-heading"><div class="section-num">4</div><h2>Reno neighborhoods &amp; location</h2></div>
+        <div class="field">
+          <label>Preferred neighborhoods <span class="req">*</span></label>
+          <div class="chip-group" id="chips-hoods">
+            <div class="chip" onclick="toggleChip(this)">South Meadows</div>
+            <div class="chip" onclick="toggleChip(this)">Damonte Ranch</div>
+            <div class="chip" onclick="toggleChip(this)">Double Diamond</div>
+            <div class="chip" onclick="toggleChip(this)">Caughlin Ranch</div>
+            <div class="chip" onclick="toggleChip(this)">Midtown Reno</div>
+            <div class="chip" onclick="toggleChip(this)">Old Southwest</div>
+            <div class="chip" onclick="toggleChip(this)">North Valleys</div>
+            <div class="chip" onclick="toggleChip(this)">Lemmon Valley</div>
+            <div class="chip" onclick="toggleChip(this)">Spanish Springs</div>
+            <div class="chip" onclick="toggleChip(this)">Sun Valley</div>
+            <div class="chip" onclick="toggleChip(this)">Stead</div>
+            <div class="chip" onclick="toggleChip(this)">Northwest Reno</div>
+            <div class="chip" onclick="toggleChip(this)">University District</div>
+            <div class="chip" onclick="toggleChip(this)">Downtown Reno</div>
+            <div class="chip" onclick="toggleChip(this)">Somersett</div>
+            <div class="chip" onclick="toggleChip(this)">Verdi</div>
+            <div class="chip" onclick="toggleChip(this)">Sparks — Wingfield Springs</div>
+            <div class="chip" onclick="toggleChip(this)">Sparks — Spanish Springs</div>
+            <div class="chip" onclick="toggleChip(this)">Sparks — Downtown</div>
+            <div class="chip" onclick="toggleChip(this)">Incline Village / Lake Tahoe area</div>
+            <div class="chip selected" onclick="toggleChip(this)">Open to all areas</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>School priorities</label>
+          <div class="chip-group" id="chips-schools">
+            <div class="chip" onclick="toggleChip(this)">Top-rated elementary school</div>
+            <div class="chip" onclick="toggleChip(this)">Top-rated middle / high school</div>
+            <div class="chip" onclick="toggleChip(this)">Private school nearby</div>
+            <div class="chip" onclick="toggleChip(this)">No children / no preference</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Commute &amp; lifestyle priorities</label>
+          <div class="chip-group" id="chips-commute">
+            <div class="chip" onclick="toggleChip(this)">Close to I-580 / I-80</div>
+            <div class="chip" onclick="toggleChip(this)">Close to Tesla Gigafactory</div>
+            <div class="chip" onclick="toggleChip(this)">Close to UNR campus</div>
+            <div class="chip" onclick="toggleChip(this)">Close to downtown Reno</div>
+            <div class="chip" onclick="toggleChip(this)">Easy access to Sparks</div>
+            <div class="chip" onclick="toggleChip(this)">Lake Tahoe / ski resort access</div>
+            <div class="chip" onclick="toggleChip(this)">Walkable / bike-friendly</div>
+            <div class="chip" onclick="toggleChip(this)">Quiet suburban feel</div>
+            <div class="chip" onclick="toggleChip(this)">Work from home — commute not a priority</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Areas or conditions to avoid</label>
+          <input type="text" id="avoid-areas" placeholder="e.g. no HOA, avoid flood zones, specific zip codes...">
+        </div>
+      </div>
+      <div class="form-nav"><button class="btn btn-ghost" onclick="goTo(3)">&larr; Back</button><button class="btn btn-primary" onclick="goTo(5)">Next &rarr;</button></div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div id="step5" class="step-panel" style="display:none">
+      <div class="form-section">
+        <div class="section-heading"><div class="section-num">5</div><h2>Timeline &amp; final details</h2></div>
+        <div class="field">
+          <label>When do you need to be in your new home? <span class="req">*</span></label>
+          <div class="radio-stack">
+            <label class="radio-opt"><input type="radio" name="timeline" value="ASAP — ready to move now"><span>As soon as possible — I'm ready to move now</span></label>
+            <label class="radio-opt"><input type="radio" name="timeline" value="1–3 months"><span>Within 1–3 months</span></label>
+            <label class="radio-opt"><input type="radio" name="timeline" value="3–6 months"><span>3–6 months</span></label>
+            <label class="radio-opt"><input type="radio" name="timeline" value="6–12 months"><span>6–12 months</span></label>
+            <label class="radio-opt"><input type="radio" name="timeline" value="Just exploring — no firm timeline"><span>Just exploring — no firm timeline yet</span></label>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>First-time home buyer?</label>
+            <select id="firsttime"><option value="">Select</option><option value="Yes — first purchase">Yes — this is my first purchase</option><option value="No — purchased before">No — I've purchased before</option></select></div>
+          <div class="field"><label>How did you hear about me?</label>
+            <select id="referral"><option value="">Select</option><option>Zillow</option><option>Realtor.com</option><option>Google search</option><option>Instagram / Facebook</option><option>Friend or family referral</option><option>Keller Williams website</option><option>Open house</option><option>Other</option></select></div>
+        </div>
+        <div class="field">
+          <label>Urgency to buy (1 = just browsing, 10 = ready today)</label>
+          <div class="range-wrap">
+            <span style="font-size:12px;color:var(--text-muted)">1</span>
+            <input type="range" id="urgency" min="1" max="10" step="1" value="5" oninput="updateUrgency(this.value)">
+            <span style="font-size:12px;color:var(--text-muted)">10</span>
+            <span class="range-val" id="urgency-val">5 — Moderate</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Anything else I should know?</label>
+          <textarea id="notes" placeholder="Share any details, must-haves, or questions. The more you share, the better I can help!"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMITTING -->
+    <div class="spinner" id="spinner">
+      <div class="spin-ring"></div>
+      <p>Submitting your information&hellip;</p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-ring">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M6 16l7 7L26 9" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>You're all set!</h2>
+      <p>Thank you for submitting your home buyer profile. I'll personally review your preferences and reach out within a few hours to schedule your free buyer consultation.</p>
+      <div class="success-card">
+        <div class="agent-line">[Your Name] · REALTOR®</div>
+        <div class="contact-line">Keller Williams Reno</div>
+        <div class="contact-line" style="margin-top:6px">[Your Phone] · [Your Email]</div>
+      </div>
+    </div>
+
+  </div><!-- /form-body -->
+
+  <!-- Footer (step 5 only) -->
+  <div class="form-footer-area" id="footer-bar" style="display:none">
+    <div class="privacy-note">Your information is kept strictly confidential and used only to help find your home. By submitting you agree to be contacted by [Your Name] at Keller Williams Reno.</div>
+    <div style="display:flex;gap:10px;flex-shrink:0">
+      <button class="btn btn-ghost" onclick="goTo(4)">&larr; Back</button>
+      <button class="btn btn-primary btn-submit" id="submit-btn" onclick="submitForm()">Submit &rarr;</button>
+    </div>
+  </div>
+
+</div><!-- /page-wrapper -->
+
+<script>
+  // ═══════════════════════════════════════════════
+  // CONFIGURATION — REPLACE THIS URL AFTER SETUP
+  // ═══════════════════════════════════════════════
+  const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzi0kfU3PVki152Lqh4MEMA1Z7CTrJObBmE-sjrfUE6_Q2NC1ji4o9ifh2HEvhf1hPH/exec';
+  // ═══════════════════════════════════════════════
+
+  const stepNames = {1:'Contact information',2:'Budget & financing',3:'Home preferences',4:'Neighborhoods & location',5:'Timeline & final details'};
+  const urgencyLabels = {1:'1 — Just browsing',2:'2 — Early research',3:'3 — Casual interest',4:'4 — Getting serious',5:'5 — Moderate',6:'6 — Fairly motivated',7:'7 — Motivated',8:'8 — Very motivated',9:'9 — High urgency',10:'10 — Ready today'};
+  let currentStep = 1;
+
+  function goTo(n) {
+    document.getElementById('step' + currentStep).style.display = 'none';
+    const next = document.getElementById('step' + n);
+    next.style.display = 'block';
+    next.classList.remove('step-panel');
+    void next.offsetWidth;
+    next.classList.add('step-panel');
+    currentStep = n;
+    for (let i = 1; i <= 5; i++) {
+      const seg = document.getElementById('seg' + i);
+      seg.classList.remove('active','done');
+      if (i < n) seg.classList.add('done');
+      else if (i === n) seg.classList.add('active');
+    }
+    document.getElementById('step-name-label').textContent = stepNames[n];
+    document.getElementById('step-count-label').textContent = n + ' / 5';
+    document.getElementById('footer-bar').style.display = n === 5 ? 'flex' : 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleChip(el) { el.classList.toggle('selected'); }
+
+  function updateUrgency(v) { document.getElementById('urgency-val').textContent = urgencyLabels[parseInt(v)]; }
+
+  function getChips(groupId) {
+    return Array.from(document.querySelectorAll('#' + groupId + ' .chip.selected')).map(c => c.textContent).join(', ');
+  }
+
+  function getRadio(name) {
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  function submitForm() {
+    document.getElementById('error-banner').style.display = 'none';
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+
+    const data = {
+      timestamp:          new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }),
+      first_name:         document.getElementById('fname').value.trim(),
+      last_name:          document.getElementById('lname').value.trim(),
+      email:              document.getElementById('email').value.trim(),
+      phone:              document.getElementById('phone').value.trim(),
+      contact_method:     document.getElementById('contact-method').value,
+      contact_time:       document.getElementById('contact-time').value,
+      other_agent:        getRadio('other-agent'),
+      budget_min:         document.getElementById('budget-min').value,
+      budget_max:         document.getElementById('budget-max').value,
+      financing:          getRadio('finance'),
+      pre_approval:       getRadio('preapproval'),
+      sell_first:         getRadio('sell-first'),
+      bedrooms:           document.getElementById('beds').value,
+      bathrooms:          document.getElementById('baths').value,
+      min_sqft:           parseInt(document.getElementById('sqft').value).toLocaleString() + ' sqft',
+      property_type:      getChips('chips-proptype'),
+      garage:             getChips('chips-garage'),
+      features:           getChips('chips-features'),
+      pets:               getChips('chips-pets'),
+      neighborhoods:      getChips('chips-hoods'),
+      schools:            getChips('chips-schools'),
+      commute:            getChips('chips-commute'),
+      avoid_areas:        document.getElementById('avoid-areas').value.trim(),
+      timeline:           getRadio('timeline'),
+      first_time_buyer:   document.getElementById('firsttime').value,
+      referral_source:    document.getElementById('referral').value,
+      urgency:            document.getElementById('urgency-val').textContent,
+      notes:              document.getElementById('notes').value.trim()
+    };
+
+    fetch(GOOGLE_APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    })
+    .then(() => {
+      showSuccess();
+    })
+    .catch(() => {
+      btn.disabled = false;
+      btn.textContent = 'Submit →';
+      document.getElementById('error-banner').style.display = 'block';
+    });
+  }
+
+  function showSuccess() {
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById('step' + i);
+      if (el) el.style.display = 'none';
+    }
+    document.getElementById('spinner').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+    document.getElementById('footer-bar').style.display = 'none';
+    for (let i = 1; i <= 5; i++) {
+      const seg = document.getElementById('seg' + i);
+      seg.classList.remove('active');
+      seg.classList.add('done');
+    }
+    document.getElementById('step-name-label').textContent = 'Complete — thank you!';
+    document.getElementById('step-count-label').textContent = '5 / 5';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('footer-bar').style.display = 'none';
+</script>
+</body>
+</html>
